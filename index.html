@@ -118,21 +118,24 @@ tr:hover td{background:rgba(37,99,235,0.04)}
   <div class="kpi-cell"><div class="kpi-label">在投数</div><div class="kpi-val" style="color:var(--teal)">15</div><div class="kpi-sub">条</div></div>
   <div class="kpi-cell"><div class="kpi-label">审核通过率</div><div class="kpi-val" style="color:var(--purple)">53%</div><div class="kpi-sub">通过 / (通过+不通过)</div></div>
 </div>
-<div class="chart-row" style="grid-template-columns:repeat(4,1fr)">
-  <div class="chart-box"><div class="chart-title">消耗对比（元）</div><div class="chart-canvas"><canvas id="spendChart"></canvas></div></div>
-  <div class="chart-box"><div class="chart-title">CTR 对比（%）</div><div class="chart-canvas"><canvas id="ctrChart"></canvas></div></div>
-  <div class="chart-box"><div class="chart-title">CPA 对比（元）</div><div class="chart-canvas"><canvas id="cpaChart"></canvas></div></div>
-  <div class="chart-box"><div class="chart-title">审核通过率（按编导）</div><div class="chart-canvas"><canvas id="reviewChart"></canvas></div></div>
+<div class="sec-label" style="margin-top:28px">投放数据对比（按编导）</div>
+<div class="chart-row" style="grid-template-columns:repeat(2,1fr)">
+  <div class="chart-box"><div class="chart-title">消耗对比（元）</div><div class="chart-canvas" style="height:240px"><canvas id="spendChart"></canvas></div></div>
+  <div class="chart-box"><div class="chart-title">CTR 对比（%）</div><div class="chart-canvas" style="height:240px"><canvas id="ctrChart"></canvas></div></div>
+</div>
+<div class="chart-row" style="grid-template-columns:repeat(2,1fr);margin-bottom:36px">
+  <div class="chart-box"><div class="chart-title">CPA 对比（元）</div><div class="chart-canvas" style="height:240px"><canvas id="cpaChart"></canvas></div></div>
+  <div class="chart-box"><div class="chart-title">审核通过 / 不通过（按编导）</div><div class="chart-canvas" style="height:240px"><canvas id="reviewChart"></canvas></div></div>
 </div>
 <div class="sec-label">点击 → 转化漏斗（按编导）</div>
 <div class="funnel-row" id="funnelRow"></div>
 <div class="sec-label">素材明细</div>
 <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
-  <span style="font-family:var(--font-m);font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">状态</span>
+  <span style="font-family:var(--font-m);font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">审核</span>
   <div class="filter-row" id="statusFilterRow" style="margin:0">
     <button class="pf-btn active" onclick="setStatusFilter(this,'all')">全部</button>
-    <button class="pf-btn" onclick="setStatusFilter(this,'已使用')">已使用</button>
-    <button class="pf-btn" onclick="setStatusFilter(this,'未使用')">未使用</button>
+    <button class="pf-btn" onclick="setStatusFilter(this,'审核通过')">审核通过</button>
+    <button class="pf-btn" onclick="setStatusFilter(this,'审核不通过')">审核不通过</button>
   </div>
 </div>
 <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
@@ -255,7 +258,7 @@ function renderTable(){
   const tbody=document.getElementById('tableBody');
   let rows=RAW.filter(r=>
     (activeFilter==='all'||r.editor===activeFilter)&&
-    (activeStatusFilter==='all'||r.status===activeStatusFilter)
+    (activeStatusFilter==='all'||r.review===activeStatusFilter)
   );
   if(sortKey) rows.sort((a,b)=>sortDir==='asc'?sortVal(a,sortKey)-sortVal(b,sortKey):sortVal(b,sortKey)-sortVal(a,sortKey));
   const statusColor={'已使用':'var(--teal)','未使用':'var(--muted)'};
