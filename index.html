@@ -169,7 +169,7 @@ tr:last-child td{border-bottom:none}tr:hover td{background:rgba(37,99,235,0.03)}
 </div><!-- /tab-invest -->
 
 <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
-  Generated 2026-08-09 14:56 · 引导素材投放分析报告 0807
+  Generated 2026-08-09 15:00 · 引导素材投放分析报告 0807
 </div>
 </div><!-- /wrap -->
 
@@ -181,7 +181,6 @@ const COLORS = ['#D97706','#2563EB','#0D9488','#7C3AED','#EA580C','#0EA5E9','#16
 const investEditors = Object.keys(ED_INVEST).sort((a,b) => ED_INVEST[b].spend - ED_INVEST[a].spend);
 const colorMap = {};
 investEditors.forEach((e,i) => colorMap[e] = COLORS[i % COLORS.length]);
-reviewEditors.forEach((e,i) => { if (!colorMap[e]) colorMap[e] = COLORS[i % COLORS.length]; });
 
 // ── Charts
 const barOpts = (label, data, labels, fmt) => ({
